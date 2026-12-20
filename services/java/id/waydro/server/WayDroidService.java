@@ -147,16 +147,6 @@ public class WayDroidService extends SystemService {
 
     @Override
     public void onBootPhase(int phase) {
-        if (phase == PHASE_ACTIVITY_MANAGER_READY) {
-            // No setup wizard is installed: mark Android as set up.
-            final android.content.ContentResolver cr = mContext.getContentResolver();
-            if (Settings.Global.getInt(cr, Settings.Global.DEVICE_PROVISIONED, 0) == 0) {
-                Settings.Global.putInt(cr, Settings.Global.DEVICE_PROVISIONED, 1);
-            }
-            if (Settings.Secure.getInt(cr, Settings.Secure.USER_SETUP_COMPLETE, 0) == 0) {
-                Settings.Secure.putInt(cr, Settings.Secure.USER_SETUP_COMPLETE, 1);
-            }
-        }
         if (phase == PHASE_BOOT_COMPLETED) {
             mNotificationManager = mContext.getSystemService(NotificationManager.class);
 
